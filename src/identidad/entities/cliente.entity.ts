@@ -34,6 +34,19 @@ export class Cliente {
   @Column({ name: 'nivel_riesgo', type: 'varchar', default: 'MEDIO' })
   nivelRiesgo!: string;
 
+  @Column({ name: 'consentimiento_activo', type: 'boolean', default: true })
+  consentimientoActivo!: boolean;
+
+  @Column({
+    name: 'consentimiento_revocado_en',
+    type: 'timestamp',
+    nullable: true,
+  })
+  consentimientoRevocadoEn!: Date | null;
+
+  @Column({ name: 'consentimiento_version', type: 'int', default: 1 })
+  consentimientoVersion!: number;
+
   @Column({
     name: 'actualizado_en',
     type: 'timestamp',
@@ -46,6 +59,6 @@ export class Cliente {
    * a sus datos financieros bajo el esquema Open Finance.
    */
   otorgarConsentimientoOpenFinance(): boolean {
-    return true;
+    return this.consentimientoActivo;
   }
 }

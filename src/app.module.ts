@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BatchModule } from './batch/batch.module';
+import { EventosModule } from './eventos/eventos.module';
 import { HealthModule } from './health/health.module';
 import { IdentidadModule } from './identidad/identidad.module';
 
@@ -53,6 +54,7 @@ import { IdentidadModule } from './identidad/identidad.module';
     }),
     IdentidadModule,
     BatchModule,
+    EventosModule,
     HealthModule,
   ],
 })

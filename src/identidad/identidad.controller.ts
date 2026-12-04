@@ -9,6 +9,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { ListarClientesQueryDto } from './dtos/listar-clientes.query.dto';
+import { RevocarConsentimientoDto } from './dtos/revocar-consentimiento.dto';
 import { VerificarClienteDto } from './dtos/verificar-cliente.dto';
 import { Cliente } from './entities/cliente.entity';
 import { IdentidadService } from './identidad.service';
@@ -43,5 +44,27 @@ export class IdentidadController {
       dto.documento,
       socioId,
     );
+  }
+
+  @Post('clientes/:id/revocar-consentimiento')
+  @HttpCode(200)
+  revocarConsentimiento(
+    @Param('id') id: string,
+    @Body() dto: RevocarConsentimientoDto,
+    @Headers('x-socio-id') socioId?: string,
+    @Headers('x-correlation-id') correlationId?: string,
+  ) {
+    return this.identidadService.revocarConsentimiento(
+      id,
+      dto?.motivo,
+      socioId,
+      correlationId,
+    );
+  }
+
+  @Post('clientes/:id/otorgar-consentimiento')
+  @HttpCode(200)
+  otorgarConsentimiento(@Param('id') id: string) {
+    return this.identidadService.otorgarConsentimiento(id);
   }
 }
